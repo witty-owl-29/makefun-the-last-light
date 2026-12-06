@@ -7,7 +7,7 @@ import { drawElias, drawTomas } from './actors.js';
 import { openDialog, chooseTopic, giveThermosToTomas } from './dialog.js';
 import { useItemOnTarget, autoUseForTarget, itemName } from './inventory.js';
 import { clickFoothold, rotateMirror, lightLamp } from './puzzles.js';
-import { drawMessageBar, drawHud, drawHotspotMarkers, drawHotspotLabel, drawDialogPanel, drawLogbookPanel, drawFinaleOverlay, drawTitleBanner, inventorySlotRect, dialogTopicRect } from './hud.js';
+import { drawMessageBar, drawHud, drawHotspotMarkers, drawHotspotLabel, drawHotspotLabels, drawDialogPanel, drawLogbookPanel, drawFinaleOverlay, drawTitleBanner, inventorySlotRect, dialogTopicRect } from './hud.js';
 import { attachInput, clickTarget, cycleHotspot } from './input.js';
 import { parseShotParams, applyShot } from './shots.js';
 import { setMuted, playClick, playTake, playBell, playSuccess, playSlip, playMirror } from './audio.js';
@@ -316,13 +316,20 @@ function render() {
   if (state.room === 'boathouse') drawTomas(ctx, 775, ROOMS.boathouse.walkY, t, state.flags.thermosGiven);
   drawElias(ctx, state.eliasX, ROOMS[state.room].walkY, state.walkPhase, state.eliasFacing, hasItem(state, 'stormLantern'), t);
   const selectedName = state.selectedItem ? itemName(state.selectedItem) : null;
-  if (state.shotMode) {
+  const labelsHidden = Boolean(state.dialog || state.logbookOpen || state.flags.ended);
+  if (!labelsHidden && state.shotMode) {
     let stoneIndex = 0;
-    hotspots.forEach((hs) => {
-      const dy = hs.id.startsWith('stone') ? (stoneIndex++ % 2) * 42 : 0;
-      drawHotspotLabel(ctx, hs, hotspotLabel(hs, null), dy);
+    const entries = hotspots.map((hs) => {
+      const isStone = hs.id.startsWith('stone');
+      return {
+        hs,
+        label: hotspotLabel(hs, null),
+        dy: isStone ? (stoneIndex++ % 2) * 44 : 0,
+        fontPx: isStone ? 18 : 20,
+      };
     });
-  } else {
+    drawHotspotLabels(ctx, entries, state.shotMode === 'cover' ? 150 : 8);
+  } else if (!labelsHidden) {
     const focusId = ui.hoverId || ui.tabId;
     const focus = focusId ? findHotspot(state, focusId) : null;
     if (focus) drawHotspotLabel(ctx, focus, hotspotLabel(focus, selectedName));

@@ -11,7 +11,7 @@ export const ROOMS = {
     hotspots: [
       hotspot('logbook', 'Logbook', 'Read', 250, 330, 120, 70, 310, 'Forty years of keepers wrote in this book. Tonight it is a manual for saving a ship.'),
       hotspot('radio', 'Harbor Radio', 'Talk on', 470, 300, 130, 90, 535, 'The radio crackles with weather. Mara at the harbor never sleeps on a storm night.'),
-      hotspot('keyHook', 'Key Hook', 'Take', 660, 250, 80, 90, 700, 'A brass key hangs here, worn smooth by forty years of thumbs.'),
+      hotspot('keyHook', 'Brass Key', 'Take', 660, 250, 80, 90, 700, 'A brass key hangs here, worn smooth by forty years of thumbs.'),
       hotspot('lanternTable', 'Storm Lantern', 'Take', 790, 340, 90, 90, 835, 'A storm lantern, trimmed and full. It throws light where the dark hides carvings.'),
       hotspot('thermosShelf', 'Thermos', 'Take', 920, 270, 80, 80, 960, 'Your thermos, still warm from supper. Tea strong enough to stand a spoon in.'),
       hotspot('fireplace', 'Fireplace', 'Look at', 90, 320, 140, 200, 160, 'The fire ticks and settles. Warmth is a kind of courage on a night like this.'),
@@ -76,7 +76,7 @@ export const ROOMS = {
       hotspot('mirror1', 'Mirror One', 'Turn', 800, 240, 70, 110, 835, 'The first mirror. It catches the flame and throws it onward. Click to turn it.'),
       hotspot('mirror2', 'Mirror Two', 'Turn', 920, 200, 70, 110, 955, 'The second mirror, high on its bracket. Click to turn it.'),
       hotspot('mirror3', 'Mirror Three', 'Turn', 1040, 260, 70, 110, 1075, 'The third mirror, aimed toward the gallery glass. Click to turn it.'),
-      hotspot('lampBurner', 'Light the Lamp', 'Light', 610, 420, 110, 60, 665, 'The burner. With oil, gear, lens and true mirrors, one spark ends the dark.'),
+      hotspot('lampBurner', 'the Lamp', 'Light', 610, 420, 110, 60, 665, 'The burner. With oil, gear, lens and true mirrors, one spark ends the dark.'),
       hotspot('lampStairsDown', 'Stairs Down', 'Go to', 30, 330, 80, 210, 80, 'Down the tower stairs to the cottage.'),
       hotspot('galleryWindow', 'Gallery Glass', 'Look at', 1130, 150, 120, 200, 1180, 'Storm glass, streaming with rain. The beam must punch through this and out to sea.'),
       hotspot('toolShelf', 'Tool Shelf', 'Look at', 90, 250, 110, 70, 140, 'Wrenches, a lens cloth, spare wicks. A keeper’s small arsenal.'),

@@ -35,7 +35,7 @@ export function applyShot(state, shotName) {
     state.message = 'Mara: "Elias? Thank heaven. The Petrel is an hour from the reef."';
   } else if (shotName === 'cliff') {
     state.room = 'cliff';
-    state.eliasX = 580; state.eliasTargetX = 580; state.eliasFacing = 1;
+    state.eliasX = 285; state.eliasTargetX = 285; state.eliasFacing = 1;
     state.flags.readLogbook = true; state.flags.radioTalked = true;
     state.flags.boathouseUnlocked = true; state.flags.thermosGiven = true;
     state.flags.gotRope = true; state.flags.ropeTied = true;

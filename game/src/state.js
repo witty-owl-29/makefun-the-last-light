@@ -80,6 +80,18 @@ export function currentObjective(state) {
   if (f.ended) return 'The Petrel is safe. The light holds.';
   if (f.lampLit) return 'Watch the beam turn the Petrel away from the reef.';
   if (lampPartsInstalled(state) === 3) return 'Align the three mirrors, then light the lamp.';
+  if (!f.lensIn && hasItem(state, 'spareLens') && f.oilIn && f.gearIn) return 'Fit the spare lens, then align the three mirrors.';
+  if (!f.lensIn && hasItem(state, 'spareLens')) return 'Fit the spare lens in the lamp room.';
+  if (f.lensIn && lampPartsInstalled(state) < 3) {
+    if (!f.oilIn && hasItem(state, 'oilCan')) return 'Pour the oil into the reservoir.';
+    if (!f.gearIn && hasItem(state, 'spareGear')) return 'Fit the spare gear in the lamp room.';
+    return 'Fetch the remaining lamp parts from the boathouse.';
+  }
+  if (lampPartsInstalled(state) > 0 && !f.gotLens) {
+    if (!f.gearIn && hasItem(state, 'spareGear')) return 'Fit the spare gear in the lamp room.';
+    if (!f.oilIn && hasItem(state, 'oilCan')) return 'Pour the oil into the reservoir.';
+    return 'Fetch the spare lens from the wreck chest below the cliff.';
+  }
   if (f.gotLens) return 'Carry the parts up: oil, gear and lens into the lamp room.';
   if (f.ropeTied) return 'Cross the footholds and take the spare lens from the wreck chest.';
   if (f.gotRope) return 'Tie the rope to the iron ring on the cliff.';
