@@ -1,8 +1,9 @@
 // main.ts — hand-in program for The Last Light.
-// Copies the game and screenshots into the output directory and writes the
-// dossier with the kit's buildDossier. Never removes the output directory itself.
+// Copies the game and screenshots into the output directory, then writes the
+// dossier with the kit's buildDossier over that directory. The output
+// directory itself is never removed; only its children are written.
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildDossier } from './vendor/makefun-game.ts';
 
@@ -19,30 +20,18 @@ function copyTree(src: string, dst: string): void {
   }
 }
 
-function readFiles(dir: string, prefix: string, acc: { path: string; bytes: Uint8Array }[]): void {
-  for (const name of readdirSync(dir).sort()) {
-    const full = join(dir, name);
-    const rel = prefix ? prefix + '/' + name : name;
-    if (statSync(full).isDirectory()) readFiles(full, rel, acc);
-    else acc.push({ path: rel, bytes: new Uint8Array(readFileSync(full)) });
-  }
-}
-
 mkdirSync(outDir, { recursive: true });
 copyTree(join(repoDir, 'game'), join(outDir, 'game'));
 copyTree(join(repoDir, 'screenshots'), join(outDir, 'screenshots'));
 
-const gameFiles: { path: string; bytes: Uint8Array }[] = [];
-readFiles(join(repoDir, 'game'), '', gameFiles);
-
-const shotSpec = JSON.parse(readFileSync(join(repoDir, 'shots.json'), 'utf8'));
-const screenshots = shotSpec.map((s: { file: string }) => ({
-  name: s.file,
-  bytes: new Uint8Array(readFileSync(join(repoDir, 'screenshots', s.file))),
-}));
-
-const dossier = buildDossier({ gameFiles, screenshots });
-writeFileSync(join(outDir, 'dossier.json'), JSON.stringify(dossier));
+const dossier = buildDossier(outDir, {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+  game_path_max_bytes: 1000,
+});
+writeFileSync(join(outDir, 'dossier.json'), dossier);
 
 if (!existsSync(join(outDir, 'game', 'index.html'))) throw new Error('game/index.html missing after copy');
-console.log('the-last-light: game + ' + screenshots.length + ' screenshots + dossier written to ' + outDir);
+console.log('the-last-light: game + screenshots + dossier written to ' + outDir);
