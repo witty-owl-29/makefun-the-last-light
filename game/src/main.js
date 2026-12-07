@@ -296,13 +296,15 @@ function update(dt) {
 }
 
 function eliasGroundY() {
+  // v4 finale: Elias stands on the gallery deck of the exterior tower.
+  if (state.flags.ended) return 205;
   if (state.shotMode === 'cliff' && state.room === 'cliff') return 516;
   return ROOMS[state.room].walkY;
 }
 
 function eliasScale() {
+  if (state.flags.ended) return 0.46;
   if (state.shotMode === 'cover' && state.room === 'lampRoom') return 1.32;
-  if (state.shotMode === 'finale' && state.room === 'lampRoom') return 1.15;
   return 1;
 }
 
@@ -321,7 +323,10 @@ function render() {
   if (state.dialog && state.dialog.npcId === 'mara') {
     drawMaraStation(ctx, 24, 24, 292, 200, t, state.flags.lampLit);
   }
-  drawElias(ctx, state.eliasX, eliasGroundY(), state.walkPhase, state.eliasFacing, hasItem(state, 'stormLantern'), t, eliasScale());
+  // v4 finale staging: on the gallery's seaward edge, facing the ship.
+  const eliasDrawX = state.flags.ended ? 318 : state.eliasX;
+  const eliasDrawFacing = state.flags.ended ? 1 : state.eliasFacing;
+  drawElias(ctx, eliasDrawX, eliasGroundY(), state.walkPhase, eliasDrawFacing, hasItem(state, 'stormLantern'), t, eliasScale());
   const activeId = ui.hoverId || ui.tabId;
   if (activeId && !state.dialog && !state.logbookOpen && !state.flags.ended) {
     const hs = hotspots.find((h) => h.id === activeId);

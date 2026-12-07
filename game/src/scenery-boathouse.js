@@ -76,21 +76,55 @@ export function paintBoathouse(ctx, state, t) {
   lightPool(ctx, 560, 120, 210, 'rgba(255,214,110,A)', 0.34);
   ctx.fillStyle = '#ffd873'; ctx.beginPath(); ctx.arc(560, 100, 7, 0, Math.PI * 2); ctx.fill();
   drawStormWindow(ctx, state, t);
-  // shelves: gear + oil
+  // v4: Tomas's corner gets a dark backdrop + warm lantern pool so his
+  // silhouette separates from the wall behind him.
+  rect(ctx, 778, 262, 156, 272, 'rgba(8,14,26,0.42)');
+  ctx.strokeStyle = 'rgba(159,180,204,0.2)'; ctx.lineWidth = 2;
+  ctx.strokeRect(778, 262, 156, 272);
+  lightPool(ctx, 812, 408, 150, 'rgba(255,205,105,A)', 0.3);
+  // shelves: gear + oil, on planked backboards that stay dressed
   softShadow(ctx, 320, 372, 190, 8);
+  rect(ctx, 150, 268, 128, 94, '#3a2c1e');
+  rect(ctx, 322, 268, 112, 94, '#3a2c1e');
+  ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 2;
+  [300, 330].forEach((py) => {
+    ctx.beginPath(); ctx.moveTo(150, py); ctx.lineTo(278, py); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(322, py); ctx.lineTo(434, py); ctx.stroke();
+  });
   rect(ctx, 144, 362, 344, 12, '#5a4632');
   rect(ctx, 144, 362, 344, 4, '#7a5f42');
   if (!hasItem(state, 'spareGear') && !state.flags.gearIn) {
     drawGearShape(ctx, 216, 322, 30, '#b8c4d4', '#22304a', 0.4);
     lightPool(ctx, 216, 322, 52, 'rgba(200,220,245,A)', 0.14);
+  } else {
+    // the hook the gear hung on, and a faint ring where it rested
+    ctx.strokeStyle = '#8fa2ba'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(216, 284); ctx.lineTo(216, 298); ctx.stroke();
+    ctx.strokeStyle = 'rgba(200,220,245,0.28)'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(216, 322, 28, 0, Math.PI * 2); ctx.stroke();
   }
-  namePlate(ctx, 'GEAR', 216, 272);
+  // dressing that never leaves: a smaller gear, a wrench, loose bolts
+  drawGearShape(ctx, 258, 342, 15, '#93a5bc', '#22304a', 0.9);
+  ctx.strokeStyle = '#b8c4d4'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(168, 356); ctx.lineTo(188, 330); ctx.stroke();
+  ctx.fillStyle = '#b8c4d4';
+  [[196, 350], [206, 354], [202, 344]].forEach(([bx, by]) => { ctx.beginPath(); ctx.arc(bx, by, 3, 0, Math.PI * 2); ctx.fill(); });
+  namePlate(ctx, 'GEAR', 216, 262);
   if (!hasItem(state, 'oilCan') && !state.flags.oilIn) {
     rect(ctx, 356, 302, 46, 58, '#5b8c5a'); rect(ctx, 371, 288, 16, 16, '#476e46');
     ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fillRect(362, 306, 7, 50);
     ctx.fillStyle = '#ffd873'; ctx.beginPath(); ctx.arc(379, 332, 7, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // an oil ring where the can stood
+    ctx.fillStyle = 'rgba(232,201,122,0.22)';
+    ctx.beginPath(); ctx.ellipse(379, 356, 26, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
-  namePlate(ctx, 'OIL', 379, 272);
+  // smaller cans and a funnel that stay on the oil shelf
+  rect(ctx, 330, 328, 20, 32, '#b03a2e'); rect(ctx, 335, 320, 10, 9, '#7a2a20');
+  rect(ctx, 406, 332, 18, 28, '#3d5a74'); rect(ctx, 411, 325, 8, 8, '#2c4258');
+  ctx.fillStyle = '#c9a24c';
+  ctx.beginPath(); ctx.moveTo(352, 330); ctx.lineTo(368, 330); ctx.lineTo(362, 344); ctx.lineTo(358, 344); ctx.closePath(); ctx.fill();
+  namePlate(ctx, 'OIL', 379, 262);
   // shelf dressing that stays: jars, a twine ball, a spare wick tin
   rect(ctx, 428, 322, 20, 40, '#8fa2ba'); rect(ctx, 432, 314, 12, 8, '#6b7a90');
   rect(ctx, 454, 330, 16, 32, '#c9d6e8');
@@ -134,7 +168,17 @@ export function paintBoathouse(ctx, state, t) {
   rect(ctx, 130, 452, 54, 72, '#5e4a3b'); ctx.strokeStyle = '#2e2013'; ctx.lineWidth = 3; ctx.strokeRect(130, 452, 54, 72);
   ctx.beginPath(); ctx.moveTo(130, 476); ctx.lineTo(184, 476); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(130, 500); ctx.lineTo(184, 500); ctx.stroke();
-  rect(ctx, 196, 470, 46, 54, '#4a3a2c'); ctx.strokeRect(196, 470, 46, 54);
+  // v4: a labeled spares crate + oil drum under the shelf, so the shelf
+  // corner reads stocked even after gear and oil are in Elias's pockets.
+  rect(ctx, 196, 458, 86, 66, '#4a3a2c'); ctx.strokeRect(196, 458, 86, 66);
+  ctx.beginPath(); ctx.moveTo(196, 480); ctx.lineTo(282, 480); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(196, 502); ctx.lineTo(282, 502); ctx.stroke();
+  text(ctx, 'SPARES', 239, 476, 'bold 15px Georgia', '#e8dcc0');
+  drawGearShape(ctx, 222, 512, 9, '#93a5bc', '#2c3648', 0.4);
+  rect(ctx, 294, 466, 34, 58, '#476e46'); ctx.strokeRect(294, 466, 34, 58);
+  ctx.beginPath(); ctx.moveTo(294, 486); ctx.lineTo(328, 486); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(294, 504); ctx.lineTo(328, 504); ctx.stroke();
+  ctx.fillStyle = '#ffd873'; ctx.beginPath(); ctx.arc(311, 476, 4, 0, Math.PI * 2); ctx.fill();
   drawDoor(ctx, 24, 330, 84, 210, '#3d5a44', 'COTTAGE');
   drawDoor(ctx, 1186, 330, 76, 210, '#5e4a3b', 'CLIFF');
   roomTitle(ctx, 'BOATHOUSE', '#dfe9f5');

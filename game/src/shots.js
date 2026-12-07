@@ -32,7 +32,8 @@ export function applyShot(state, ui, shot) {
       oilIn: true, gearIn: true, lensIn: true,
     });
     state.mirrors = [1, 3, 2];
-    park(state, 455, 1);
+    // v4: parked clear of the LIGHT THE LAMP burner plate at x545.
+    park(state, 412, 1);
     state.dialog = null;
     state.speaker = 'MARA';
     state.message = 'Petrel is closing on the reef, Elias — light her up!';
@@ -41,7 +42,8 @@ export function applyShot(state, ui, shot) {
     state.topicsHeard = new Set(['mara:ship', 'tomas:rope']);
     ui.hoverId = 'mirror3';
     ui.hoverLabel = 'Turn Mirror Three';
-    ui.mouseX = 1042; ui.mouseY = 272; ui.mouseSeen = true;
+    // v4: cursor high on mirror three so its label clears the Petrel's hull.
+    ui.mouseX = 1022; ui.mouseY = 252; ui.mouseSeen = true;
   } else if (shot.name === 'cottage') {
     state.room = 'cottage';
     giveItem(state, 'brassKey'); giveItem(state, 'stormLantern'); giveItem(state, 'thermos');
@@ -75,7 +77,8 @@ export function applyShot(state, ui, shot) {
     state.topicsHeard = new Set(['mara:ship', 'tomas:storm']);
     ui.hoverId = 'tomas';
     ui.hoverLabel = 'Use Thermos on Tomas';
-    ui.mouseX = 840; ui.mouseY = 398; ui.mouseSeen = true;
+    // v4: cursor low at Tomas's side so the label clears his face.
+    ui.mouseX = 800; ui.mouseY = 470; ui.mouseSeen = true;
   } else if (shot.name === 'finale') {
     state.room = 'lampRoom';
     giveItem(state, 'brassKey'); giveItem(state, 'stormLantern');
@@ -86,7 +89,8 @@ export function applyShot(state, ui, shot) {
     });
     state.mirrors = [1, 3, 2];
     state.finaleT = 2;
-    park(state, 495, 1);
+    // v4: the finale is exterior — Elias on the gallery (main.js stages him).
+    park(state, 318, 1);
     state.speaker = 'MARA';
     state.message = 'There she is — the beam! You did it, Elias.';
     state.hintsUsed = 2;

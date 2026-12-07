@@ -148,50 +148,61 @@ function drawPreviewBeam(ctx, state, t) {
 }
 
 // The gallery glass: storm sea, reef teeth, and the Petrel large enough to read.
+// v4: the glass is wider and the ship fills it, so the stakes — a ship closing
+// on white reef teeth — read in two seconds even at contact-sheet size.
 function drawGalleryGlass(ctx, state, t) {
-  rect(ctx, 1102, 106, 168, 276, '#1d3552');
+  rect(ctx, 1076, 98, 194, 292, '#1d3552');
   ctx.save();
-  ctx.beginPath(); ctx.rect(1102, 106, 168, 276); ctx.clip();
-  ctx.fillStyle = verticalGradient(ctx, 106, 382, [[0, '#24405e'], [1, '#16263e']]);
-  ctx.fillRect(1102, 106, 168, 276);
-  drawSea(ctx, t, 262);
+  ctx.beginPath(); ctx.rect(1076, 98, 194, 292); ctx.clip();
+  ctx.fillStyle = verticalGradient(ctx, 98, 390, [[0, '#24405e'], [1, '#16263e']]);
+  ctx.fillRect(1076, 98, 194, 292);
+  drawSea(ctx, t, 268);
   const lit = state.flags.lampLit;
-  drawShip(ctx, 1186, 284, shipScaleFor(state) * (lit ? 1.22 : 1.04), lit, t);
-  // reef teeth breaking the surface under the ship
-  ctx.fillStyle = '#0d1828';
+  drawShip(ctx, 1173, 298, shipScaleFor(state) * (lit ? 1.42 : 1.68), lit, t);
+  // reef teeth breaking the surface under the ship, tall and white-capped
+  ctx.fillStyle = '#0a1424';
   ctx.beginPath();
-  ctx.moveTo(1112, 340); ctx.lineTo(1132, 318); ctx.lineTo(1148, 340);
-  ctx.lineTo(1172, 314); ctx.lineTo(1190, 340); ctx.lineTo(1214, 320);
-  ctx.lineTo(1230, 340); ctx.lineTo(1252, 322); ctx.lineTo(1266, 340);
+  ctx.moveTo(1082, 348); ctx.lineTo(1104, 316); ctx.lineTo(1122, 348);
+  ctx.lineTo(1148, 310); ctx.lineTo(1168, 348); ctx.lineTo(1194, 314);
+  ctx.lineTo(1212, 348); ctx.lineTo(1236, 320); ctx.lineTo(1252, 348);
+  ctx.lineTo(1266, 326); ctx.lineTo(1272, 348);
   ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(242,249,255,0.9)'; ctx.lineWidth = 3.4;
-  ctx.beginPath(); ctx.ellipse(1186, 336, 74, 10, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = 'rgba(242,249,255,0.45)'; ctx.lineWidth = 2.4;
-  ctx.beginPath(); ctx.ellipse(1186, 350, 88, 8, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(242,249,255,0.95)'; ctx.lineWidth = 4.2;
+  ctx.beginPath(); ctx.ellipse(1173, 344, 92, 11, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(242,249,255,0.5)'; ctx.lineWidth = 2.8;
+  ctx.beginPath(); ctx.ellipse(1173, 360, 104, 9, 0, 0, Math.PI * 2); ctx.stroke();
   const spray = makeRng(97 + Math.floor(t * 7));
-  ctx.fillStyle = 'rgba(240,248,255,0.75)';
-  for (let i = 0; i < 12; i++) {
-    const sx = 1120 + spray() * 132;
-    const sy = 330 - spray() * 22;
-    ctx.beginPath(); ctx.arc(sx, sy, 1.6 + spray() * 2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(240,248,255,0.85)';
+  for (let i = 0; i < 18; i++) {
+    const sx = 1092 + spray() * 162;
+    const sy = 338 - spray() * 30;
+    ctx.beginPath(); ctx.arc(sx, sy, 1.8 + spray() * 2.4, 0, Math.PI * 2); ctx.fill();
+  }
+  // the stakes, spelled out on the glass itself
+  if (!lit) {
+    ctx.fillStyle = 'rgba(122,24,20,0.94)';
+    ctx.fillRect(1096, 356, 154, 27);
+    ctx.strokeStyle = '#ff9d8a'; ctx.lineWidth = 2;
+    ctx.strokeRect(1096, 356, 154, 27);
+    text(ctx, 'PETREL → REEF', 1173, 375, 'bold 17px Georgia', '#ffe3dc');
   }
   const grng = makeRng(71 + Math.floor(t * 7));
   ctx.strokeStyle = 'rgba(185,210,240,0.5)'; ctx.lineWidth = 2;
   ctx.beginPath();
-  for (let i = 0; i < 16; i++) { const x = 1110 + grng() * 152; const y = 114 + grng() * 258; ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 16); }
+  for (let i = 0; i < 18; i++) { const x = 1084 + grng() * 178; const y = 106 + grng() * 274; ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 16); }
   ctx.stroke();
   ctx.restore();
-  ctx.strokeStyle = '#5a6a82'; ctx.lineWidth = 7; ctx.strokeRect(1102, 106, 168, 276);
+  ctx.strokeStyle = '#5a6a82'; ctx.lineWidth = 7; ctx.strokeRect(1076, 98, 194, 292);
   ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(1186, 106); ctx.lineTo(1186, 382); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(1102, 244); ctx.lineTo(1270, 244); ctx.stroke();
-  if (!state.flags.ended) namePlate(ctx, 'TO SEA', 1186, 100);
+  ctx.beginPath(); ctx.moveTo(1173, 98); ctx.lineTo(1173, 390); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(1076, 244); ctx.lineTo(1270, 244); ctx.stroke();
+  if (!state.flags.ended) namePlate(ctx, 'TO SEA', 1173, 92);
   // gallery railing below the glass
   ctx.strokeStyle = '#7d90ac'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(1096, 394); ctx.lineTo(1276, 394); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(1070, 402); ctx.lineTo(1276, 402); ctx.stroke();
   ctx.lineWidth = 3;
-  for (let rx = 1108; rx <= 1270; rx += 20) { ctx.beginPath(); ctx.moveTo(rx, 394); ctx.lineTo(rx, 486); ctx.stroke(); }
-  ctx.beginPath(); ctx.moveTo(1096, 486); ctx.lineTo(1276, 486); ctx.stroke();
+  for (let rx = 1082; rx <= 1270; rx += 20) { ctx.beginPath(); ctx.moveTo(rx, 402); ctx.lineTo(rx, 486); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(1070, 486); ctx.lineTo(1276, 486); ctx.stroke();
 }
 
 export function paintLampRoom(ctx, state, t) {
@@ -260,7 +271,7 @@ export function paintLampRoom(ctx, state, t) {
     ctx.beginPath(); ctx.arc(384, 434, 22, 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([]);
   }
-  namePlate(ctx, state.flags.gearIn ? 'GEAR ✓' : 'GEAR HOUSING', 384, 380, state.flags.gearIn ? '#a8e6a1' : '#e8eef4');
+  namePlate(ctx, state.flags.gearIn ? 'GEAR ✓' : 'GEAR HOUSING', 350, 380, state.flags.gearIn ? '#a8e6a1' : '#e8eef4');
   // the lens and its burner
   drawFresnelLens(ctx, state, t);
   namePlate(ctx, state.flags.lensIn ? 'LENS ✓' : 'LENS MOUNT', 600, 182, state.flags.lensIn ? '#a8e6a1' : '#e8eef4');
@@ -314,4 +325,155 @@ export function paintFinaleBeam(ctx, state) {
   ctx.restore();
   lightPool(ctx, 1186, 292, 120, 'rgba(255,233,168,A)', 0.45);
   lightPool(ctx, LENS_CENTER.x, LENS_CENTER.y, 180, 'rgba(255,224,140,A)', 0.3);
+}
+
+// v4 finale: the payoff outside. The tower on its cliff, the beam sweeping
+// the storm water, and the Petrel — large, bow turned away — leaving the
+// reef behind her. Elias stands small on the gallery (drawn by main.js at
+// gallery scale). Everything here keys off finaleT and the seeded frame,
+// so a staged finale frame is identical on every run.
+function drawFinaleShip(ctx, x, y, s, t) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 1.8) * 3);
+  ctx.rotate(-0.045);
+  ctx.scale(s, s);
+  // hull, bow pointing left — away from the reef
+  ctx.fillStyle = '#101c2e';
+  ctx.beginPath();
+  ctx.moveTo(-118, 2); ctx.lineTo(96, 2); ctx.lineTo(78, 30); ctx.lineTo(-72, 30);
+  ctx.quadraticCurveTo(-104, 20, -118, 2);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(220,238,255,0.75)'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(-118, 2); ctx.lineTo(96, 2); ctx.stroke();
+  // superstructure + funnel + mast
+  ctx.fillStyle = '#1d2c46';
+  ctx.fillRect(-58, -30, 84, 32);
+  ctx.fillRect(34, -44, 16, 46);
+  ctx.fillRect(-14, -62, 5, 34);
+  ctx.strokeStyle = 'rgba(200,220,240,0.5)'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(-14, -62); ctx.lineTo(-104, -2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-14, -62); ctx.lineTo(84, -2); ctx.stroke();
+  // funnel smoke trailing behind the turn
+  ctx.fillStyle = 'rgba(200,214,232,0.35)';
+  ctx.beginPath(); ctx.ellipse(58, -52, 16, 8, 0.3, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(80, -58, 22, 10, 0.3, 0, Math.PI * 2); ctx.fill();
+  // lit portholes and mast light
+  ctx.fillStyle = '#ffd873';
+  [-46, -30, -14, 2, 18, 42].forEach((lx) => { ctx.beginPath(); ctx.arc(lx, -14, 4, 0, Math.PI * 2); ctx.fill(); });
+  [-70, -40, -10, 20, 50].forEach((lx) => { ctx.beginPath(); ctx.arc(lx, 11, 3.2, 0, Math.PI * 2); ctx.fill(); });
+  ctx.beginPath(); ctx.arc(-11, -68, 4.6, 0, Math.PI * 2); ctx.fill();
+  const halo = ctx.createRadialGradient(-11, -68, 1, -11, -68, 26);
+  halo.addColorStop(0, 'rgba(255,216,115,0.55)'); halo.addColorStop(1, 'rgba(255,216,115,0)');
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(-11, -68, 26, 0, Math.PI * 2); ctx.fill();
+  text(ctx, 'PETREL', -8, 27, 'bold 14px Georgia', '#dfe9f5');
+  ctx.restore();
+}
+
+export function paintFinaleExterior(ctx, state, t) {
+  // storm sky
+  ctx.fillStyle = verticalGradient(ctx, 0, 620, [[0, '#0a1424'], [0.55, '#16263e'], [1, '#0e1c30']]);
+  ctx.fillRect(0, 0, 1280, 620);
+  ctx.fillStyle = 'rgba(230,238,250,0.14)';
+  ctx.beginPath(); ctx.arc(150, 150, 34, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(16,26,44,0.75)';
+  [[240, 140, 150, 26], [520, 120, 190, 30], [900, 132, 220, 28], [1150, 150, 150, 24]].forEach(([cx, cy, w, h]) => {
+    ctx.beginPath(); ctx.ellipse(cx, cy, w, h, 0, 0, Math.PI * 2); ctx.fill();
+  });
+  // the sea
+  drawSea(ctx, t, 336);
+  // the cliff the tower stands on
+  ctx.fillStyle = '#131f30';
+  ctx.beginPath();
+  ctx.moveTo(0, 620); ctx.lineTo(0, 428); ctx.lineTo(180, 408); ctx.lineTo(430, 400);
+  ctx.lineTo(520, 472); ctx.lineTo(560, 620);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(159,180,204,0.28)'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(0, 428); ctx.lineTo(180, 408); ctx.lineTo(430, 400); ctx.lineTo(520, 472); ctx.stroke();
+  ctx.strokeStyle = 'rgba(90,110,140,0.35)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(120, 440); ctx.lineTo(170, 520); ctx.moveTo(300, 430); ctx.lineTo(350, 530); ctx.moveTo(440, 420); ctx.lineTo(490, 500); ctx.stroke();
+  // foam where the sea worries the cliff foot
+  ctx.strokeStyle = 'rgba(242,249,255,0.65)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(520, 500, 52, 8, 0, 0, Math.PI * 2); ctx.stroke();
+  // the keeper cottage at the cliff foot, one window lit
+  ctx.fillStyle = '#1a2436';
+  ctx.fillRect(36, 362, 104, 46);
+  ctx.beginPath(); ctx.moveTo(28, 362); ctx.lineTo(88, 334); ctx.lineTo(148, 362); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffd873'; ctx.fillRect(74, 378, 16, 18);
+  ctx.fillStyle = 'rgba(200,214,232,0.3)';
+  ctx.beginPath(); ctx.ellipse(124, 330, 10, 6, 0.4, 0, Math.PI * 2); ctx.fill();
+  // path lights from cottage to tower
+  ctx.fillStyle = 'rgba(255,216,115,0.8)';
+  [[168, 402], [196, 406], [224, 404]].forEach(([px, py]) => { ctx.beginPath(); ctx.arc(px, py, 2.6, 0, Math.PI * 2); ctx.fill(); });
+  // the tower: cream with red bands, tapering up to the gallery
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(214, 408); ctx.lineTo(232, 214); ctx.lineTo(298, 214); ctx.lineTo(316, 408);
+  ctx.closePath(); ctx.clip();
+  ctx.fillStyle = '#e6dcc4'; ctx.fillRect(210, 210, 110, 200);
+  ctx.fillStyle = '#a83a2c'; ctx.fillRect(210, 262, 110, 34); ctx.fillRect(210, 340, 110, 36);
+  ctx.fillStyle = 'rgba(20,30,48,0.22)'; ctx.fillRect(282, 210, 30, 200);
+  ctx.restore();
+  ctx.strokeStyle = '#0c1424'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(214, 408); ctx.lineTo(232, 214); ctx.lineTo(298, 214); ctx.lineTo(316, 408); ctx.stroke();
+  ctx.fillStyle = '#ffd873'; ctx.fillRect(256, 316, 14, 20);
+  ctx.strokeStyle = '#0c1424'; ctx.lineWidth = 2; ctx.strokeRect(256, 316, 14, 20);
+  // gallery deck + railing; Elias stands at its seaward edge (main.js)
+  rect(ctx, 206, 204, 132, 11, '#1c2436');
+  ctx.strokeStyle = '#7d90ac'; ctx.lineWidth = 2.6;
+  for (let rx = 212; rx <= 334; rx += 14) { ctx.beginPath(); ctx.moveTo(rx, 204); ctx.lineTo(rx, 188); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(208, 188); ctx.lineTo(336, 188); ctx.stroke();
+  // the lit lamp room under its red roof
+  lightPool(ctx, 265, 182, 210, 'rgba(255,224,140,A)', 0.5);
+  rect(ctx, 238, 158, 54, 48, '#ffe9a8');
+  ctx.strokeStyle = '#8c6420'; ctx.lineWidth = 3; ctx.strokeRect(238, 158, 54, 48);
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(256, 158); ctx.lineTo(256, 206); ctx.moveTo(274, 158); ctx.lineTo(274, 206); ctx.stroke();
+  ctx.fillStyle = '#fff6d8'; ctx.beginPath(); ctx.ellipse(265, 182, 9, 14, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#8c2f26';
+  ctx.beginPath(); ctx.moveTo(230, 158); ctx.lineTo(265, 126); ctx.lineTo(300, 158); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffd873'; ctx.beginPath(); ctx.arc(265, 122, 3.4, 0, Math.PI * 2); ctx.fill();
+  // the beam sweeping out to the turning ship
+  const sweep = Math.sin(state.finaleT * 0.7) * 0.045;
+  ctx.save();
+  ctx.translate(265, 182); ctx.rotate(sweep);
+  const cone = ctx.createLinearGradient(0, 0, 660, 0);
+  cone.addColorStop(0, 'rgba(255,240,190,0.5)');
+  cone.addColorStop(1, 'rgba(255,240,190,0.06)');
+  ctx.fillStyle = cone;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(660, 118); ctx.lineTo(660, 262); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,246,210,0.75)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(660, 190); ctx.stroke();
+  ctx.restore();
+  lightPool(ctx, 905, 392, 190, 'rgba(255,233,168,A)', 0.4);
+  // the Petrel, turning away: curved wake trailing toward the reef she leaves
+  ctx.strokeStyle = 'rgba(240,248,255,0.7)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(1010, 424); ctx.quadraticCurveTo(1120, 448, 1196, 500); ctx.stroke();
+  ctx.strokeStyle = 'rgba(240,248,255,0.4)'; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(1004, 436); ctx.quadraticCurveTo(1108, 466, 1178, 516); ctx.stroke();
+  drawFinaleShip(ctx, 905, 392, 2.05, t);
+  namePlate(ctx, 'PETREL — TURNING AWAY', 905, 296, '#a8e6a1');
+  // the reef she is leaving: black teeth, white foam, foreground right
+  ctx.fillStyle = '#0a1424';
+  ctx.beginPath();
+  ctx.moveTo(1024, 540); ctx.lineTo(1060, 478); ctx.lineTo(1088, 540);
+  ctx.lineTo(1128, 466); ctx.lineTo(1160, 540); ctx.lineTo(1200, 482);
+  ctx.lineTo(1228, 540); ctx.lineTo(1256, 496); ctx.lineTo(1280, 540);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(242,249,255,0.9)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(1150, 534, 120, 12, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(242,249,255,0.45)'; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.ellipse(1150, 552, 140, 10, 0, 0, Math.PI * 2); ctx.stroke();
+  const spray = makeRng(131 + Math.floor(t * 7));
+  ctx.fillStyle = 'rgba(240,248,255,0.8)';
+  for (let i = 0; i < 14; i++) {
+    const sx = 1040 + spray() * 230;
+    const sy = 528 - spray() * 34;
+    ctx.beginPath(); ctx.arc(sx, sy, 1.8 + spray() * 2.4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(122,24,20,0.94)';
+  ctx.fillRect(1104, 440, 92, 26);
+  ctx.strokeStyle = '#ff9d8a'; ctx.lineWidth = 2; ctx.strokeRect(1104, 440, 92, 26);
+  text(ctx, 'REEF', 1150, 459, 'bold 17px Georgia', '#ffe3dc');
+  drawRain(ctx, t, 0.85);
+  vignette(ctx, 0.3);
 }

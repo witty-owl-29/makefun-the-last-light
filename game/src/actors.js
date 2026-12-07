@@ -99,58 +99,80 @@ export function drawElias(ctx, x, groundY, walkPhase, facing, hasLantern, t, sca
 
 export function drawTomas(ctx, x, groundY, t, warmed) {
   const sway = Math.sin(t * 1.4) * 2;
-  softShadow(ctx, x, groundY + 5, 30, 7);
+  // v4: warm lantern glow from Elias's side separates Tomas from the wall —
+  // he reads by silhouette first: dark mass, dark outline, warm rim light.
+  lightPool(ctx, x - 34, groundY - 72, 128, 'rgba(255,205,105,A)', 0.4);
+  softShadow(ctx, x, groundY + 5, 32, 7);
   ctx.save();
   ctx.translate(x + sway, groundY);
-  ctx.strokeStyle = '#22304a'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  ctx.strokeStyle = '#141e30'; ctx.lineWidth = 9.5; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(0, -60); ctx.lineTo(-6, -8); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(0, -60); ctx.lineTo(8, -8); ctx.stroke();
-  ctx.fillStyle = '#101828';
+  ctx.fillStyle = '#0a1220';
   ctx.fillRect(-12, -10, 13, 6); ctx.fillRect(3, -10, 13, 6);
   // fish basket at his feet, tails up
-  ctx.fillStyle = '#8c6a3a';
+  ctx.fillStyle = '#7a5a30';
   ctx.beginPath(); ctx.moveTo(-54, -26); ctx.lineTo(-20, -26); ctx.lineTo(-25, -2); ctx.lineTo(-49, -2); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#5a4632'; ctx.lineWidth = 2.2;
+  ctx.strokeStyle = '#2e2013'; ctx.lineWidth = 2.6; ctx.stroke();
+  ctx.strokeStyle = '#4a3823'; ctx.lineWidth = 2.2;
   ctx.beginPath(); ctx.moveTo(-52, -18); ctx.lineTo(-22, -18); ctx.moveTo(-50, -10); ctx.lineTo(-24, -10); ctx.stroke();
-  ctx.fillStyle = '#9fb4cc';
+  ctx.fillStyle = '#b8cce0';
   ctx.beginPath(); ctx.moveTo(-46, -26); ctx.lineTo(-50, -37); ctx.lineTo(-39, -33); ctx.closePath(); ctx.fill();
   ctx.beginPath(); ctx.moveTo(-31, -26); ctx.lineTo(-28, -38); ctx.lineTo(-21, -31); ctx.closePath(); ctx.fill();
-  // sweater with knit bands; warmer color once the tea lands
-  const sweater = ctx.createLinearGradient(-20, -120, 20, -56);
-  sweater.addColorStop(0, warmed ? '#8a5540' : '#54667f');
-  sweater.addColorStop(1, warmed ? '#6b4032' : '#3d4c63');
+  // sweater with knit bands; warmer color once the tea lands.
+  // v4: deep, dark mass with a hard outline so the silhouette holds small.
+  const sweater = ctx.createLinearGradient(-22, -120, 22, -56);
+  sweater.addColorStop(0, warmed ? '#7a4632' : '#2f4258');
+  sweater.addColorStop(1, warmed ? '#472b20' : '#182638');
   ctx.fillStyle = sweater;
   ctx.beginPath();
-  ctx.moveTo(-19, -116);
-  ctx.quadraticCurveTo(-21, -88, -19, -56);
-  ctx.lineTo(19, -56);
-  ctx.quadraticCurveTo(21, -88, 19, -116);
-  ctx.quadraticCurveTo(0, -122, -19, -116);
+  ctx.moveTo(-21, -116);
+  ctx.quadraticCurveTo(-23, -88, -21, -56);
+  ctx.lineTo(21, -56);
+  ctx.quadraticCurveTo(23, -88, 21, -116);
+  ctx.quadraticCurveTo(0, -123, -21, -116);
   ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = warmed ? 'rgba(255,200,150,0.55)' : 'rgba(201,214,232,0.5)'; ctx.lineWidth = 2.4;
-  [-96, -84, -68].forEach((sy) => { ctx.beginPath(); ctx.moveTo(-19, sy); ctx.lineTo(19, sy); ctx.stroke(); });
-  ctx.strokeStyle = warmed ? '#6b4032' : '#3d4c63'; ctx.lineWidth = 8;
-  ctx.beginPath(); ctx.moveTo(-14, -106); ctx.lineTo(-30, -70); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(14, -106); ctx.lineTo(28, -74); ctx.stroke();
+  ctx.strokeStyle = '#081020'; ctx.lineWidth = 3.6; ctx.stroke();
+  ctx.strokeStyle = warmed ? 'rgba(255,205,150,0.7)' : 'rgba(190,210,235,0.55)'; ctx.lineWidth = 2.6;
+  [-96, -84, -68].forEach((sy) => { ctx.beginPath(); ctx.moveTo(-20, sy); ctx.lineTo(20, sy); ctx.stroke(); });
+  // rust scarf: Tomas's silhouette signature against Elias's sou'wester
+  ctx.fillStyle = '#a03d2a';
+  ctx.fillRect(-13, -121, 26, 8);
+  ctx.strokeStyle = '#081020'; ctx.lineWidth = 2; ctx.strokeRect(-13, -121, 26, 8);
+  ctx.beginPath(); ctx.moveTo(8, -114); ctx.lineTo(15, -114); ctx.lineTo(13, -94); ctx.lineTo(7, -96); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = warmed ? '#3d241c' : '#141f31'; ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.moveTo(-15, -106); ctx.lineTo(-31, -70); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(15, -106); ctx.lineTo(29, -74); ctx.stroke();
   // netting in his hands
-  ctx.strokeStyle = 'rgba(220,232,245,0.65)'; ctx.lineWidth = 1.8;
+  ctx.strokeStyle = 'rgba(225,238,250,0.75)'; ctx.lineWidth = 1.9;
   ctx.beginPath(); ctx.moveTo(24, -80); ctx.lineTo(38, -58); ctx.moveTo(30, -84); ctx.lineTo(42, -64); ctx.moveTo(22, -70); ctx.lineTo(40, -66); ctx.stroke();
-  // head: wool cap with ribs, face, grey beard
-  ctx.fillStyle = '#d9a077';
-  ctx.beginPath(); ctx.arc(0, -128, 12, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(60,40,28,0.9)';
-  ctx.beginPath(); ctx.arc(-4, -129, 1.6, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(4, -129, 1.6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#cfd4da';
-  ctx.beginPath(); ctx.ellipse(0, -115, 10, 12, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(140,150,160,0.8)'; ctx.lineWidth = 1.3;
-  ctx.beginPath(); ctx.moveTo(-4, -120); ctx.lineTo(-4, -108); ctx.moveTo(3, -121); ctx.lineTo(3, -108); ctx.stroke();
-  ctx.fillStyle = '#5a3d2b';
-  ctx.beginPath(); ctx.arc(0, -136, 13, Math.PI, 0); ctx.fill();
-  ctx.fillRect(-14, -139, 28, 6);
-  ctx.strokeStyle = 'rgba(30,20,12,0.7)'; ctx.lineWidth = 1.6;
+  // head: wool cap with ribs, face, grey beard — all dark-outlined
+  ctx.fillStyle = '#e8b48c';
+  ctx.beginPath(); ctx.arc(0, -128, 12.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#081020'; ctx.lineWidth = 2.4; ctx.stroke();
+  ctx.fillStyle = 'rgba(40,26,18,0.95)';
+  ctx.beginPath(); ctx.arc(-4, -129, 1.7, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(4, -129, 1.7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#dde3ea';
+  ctx.beginPath(); ctx.ellipse(0, -114, 10.5, 12.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#5a6675'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = 'rgba(120,132,145,0.85)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(-4, -120); ctx.lineTo(-4, -107); ctx.moveTo(3, -121); ctx.lineTo(3, -107); ctx.stroke();
+  ctx.fillStyle = '#6e2f22';
+  ctx.beginPath(); ctx.arc(0, -136, 13.5, Math.PI, 0); ctx.fill();
+  ctx.fillRect(-14.5, -139, 29, 6.5);
+  ctx.strokeStyle = '#081020'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.arc(0, -136, 13.5, Math.PI, 0); ctx.stroke();
+  ctx.strokeRect(-14.5, -139, 29, 6.5);
+  ctx.strokeStyle = 'rgba(20,10,6,0.75)'; ctx.lineWidth = 1.6;
   [-9, -4, 1, 6, 11].forEach((rx) => { ctx.beginPath(); ctx.moveTo(rx, -147); ctx.lineTo(rx, -140); ctx.stroke(); });
-  ctx.fillStyle = '#8c6a4a'; ctx.beginPath(); ctx.arc(0, -150, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#a8843a'; ctx.beginPath(); ctx.arc(0, -150, 4, 0, Math.PI * 2); ctx.fill();
+  // warm rim light down the lantern side: cap, shoulder, arm, beard edge
+  ctx.strokeStyle = 'rgba(255,222,140,0.98)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, -136, 13.5, Math.PI * 0.92, Math.PI * 1.38); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-21, -112); ctx.quadraticCurveTo(-23, -88, -21, -60); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-16, -104); ctx.lineTo(-30, -72); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -114, 10.5, 12.5, 0, Math.PI * 0.95, Math.PI * 1.45); ctx.stroke();
   if (!warmed) {
     // shiver marks until the tea arrives
     const shiver = Math.sin(t * 22) * 1.6;

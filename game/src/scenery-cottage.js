@@ -62,6 +62,57 @@ export function paintCottage(ctx, state, t) {
   ctx.fillStyle = '#ffd873'; ctx.beginPath(); ctx.arc(432, 128, 5, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = 'rgba(210,230,250,0.7)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(384, 150); ctx.quadraticCurveTo(408, 142, 430, 150); ctx.quadraticCurveTo(444, 156, 456, 150); ctx.stroke();
+  // v4: the keeper's storm chart fills the once-empty center-right wall —
+  // coastline, reef marks, the Petrel's dashed track, a compass rose.
+  rect(ctx, 656, 76, 308, 160, '#54381f');
+  rect(ctx, 664, 84, 292, 144, '#e3d3ac');
+  ctx.strokeStyle = '#8c6420'; ctx.lineWidth = 2; ctx.strokeRect(664, 84, 292, 144);
+  ctx.fillStyle = '#b8c9a8';
+  ctx.beginPath();
+  ctx.moveTo(664, 84); ctx.lineTo(800, 84); ctx.quadraticCurveTo(770, 130, 790, 160);
+  ctx.quadraticCurveTo(760, 200, 664, 228); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#5a6a42'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(800, 84); ctx.quadraticCurveTo(770, 130, 790, 160); ctx.quadraticCurveTo(760, 200, 664, 228); ctx.stroke();
+  ctx.strokeStyle = '#33405c'; ctx.lineWidth = 2.6; ctx.setLineDash([7, 6]);
+  ctx.beginPath(); ctx.moveTo(940, 110); ctx.quadraticCurveTo(880, 140, 846, 168); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#c0392b';
+  [[846, 176], [862, 190], [832, 192]].forEach(([rx, ry]) => {
+    ctx.beginPath(); ctx.moveTo(rx - 6, ry - 6); ctx.lineTo(rx + 6, ry + 6); ctx.moveTo(rx + 6, ry - 6); ctx.lineTo(rx - 6, ry + 6); ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 3; ctx.stroke();
+  });
+  ctx.font = 'bold 15px Georgia'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#8c3b2e'; ctx.fillText('REEF', 848, 214);
+  ctx.fillStyle = '#33405c'; ctx.fillText('PETREL', 914, 100);
+  ctx.fillStyle = '#8c6420'; ctx.beginPath(); ctx.arc(786, 118, 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.font = 'bold 12px Georgia'; ctx.fillText('LIGHT', 786, 106);
+  ctx.strokeStyle = '#8c6420'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(916, 196, 17, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(916, 179); ctx.lineTo(916, 213); ctx.moveTo(899, 196); ctx.lineTo(933, 196); ctx.stroke();
+  ctx.fillStyle = '#8c6420'; ctx.font = 'bold 13px Georgia'; ctx.fillText('N', 916, 176);
+  ctx.strokeStyle = 'rgba(51,64,92,0.55)'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(664, 140); ctx.quadraticCurveTo(740, 128, 820, 142); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(664, 196); ctx.quadraticCurveTo(730, 186, 800, 198); ctx.stroke();
+  // v4: a lit hanging lamp warms the room's center; a sconce glows by the window
+  ctx.strokeStyle = '#101828'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(505, 0); ctx.lineTo(505, 84); ctx.stroke();
+  ctx.fillStyle = '#2c3648';
+  ctx.beginPath(); ctx.moveTo(479, 108); ctx.lineTo(531, 108); ctx.lineTo(519, 82); ctx.lineTo(491, 82); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#c9a24c'; ctx.lineWidth = 2; ctx.stroke();
+  lightPool(ctx, 505, 134, 185, 'rgba(255,214,110,A)', 0.3);
+  ctx.fillStyle = '#ffd873'; ctx.beginPath(); ctx.arc(505, 112, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(505, 112, 3, 0, Math.PI * 2); ctx.fill();
+  lightPool(ctx, 1086, 128, 66, 'rgba(255,214,110,A)', 0.34);
+  rect(ctx, 1080, 112, 12, 30, '#2c3648');
+  ctx.fillStyle = '#ffd873'; ctx.beginPath(); ctx.ellipse(1086, 124, 4.5, 8, 0, 0, Math.PI * 2); ctx.fill();
+  // small framed sketch of the tower, right of the chart
+  rect(ctx, 984, 86, 66, 84, '#54381f');
+  rect(ctx, 990, 92, 54, 72, '#27435f');
+  ctx.fillStyle = '#e6dcc4';
+  ctx.beginPath(); ctx.moveTo(1010, 160); ctx.lineTo(1014, 112); ctx.lineTo(1022, 112); ctx.lineTo(1026, 160); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#a83a2c'; ctx.fillRect(1012, 128, 12, 8);
+  ctx.fillStyle = '#ffd873'; ctx.beginPath(); ctx.arc(1018, 106, 3.4, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,240,190,0.8)'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(1020, 106); ctx.lineTo(1040, 100); ctx.stroke();
   // desk with open logbook
   softShadow(ctx, 450, 524, 110, 10);
   rect(ctx, 376, 402, 190, 14, '#6b4a2f'); rect(ctx, 388, 416, 12, 106, '#54381f'); rect(ctx, 542, 416, 12, 106, '#54381f');

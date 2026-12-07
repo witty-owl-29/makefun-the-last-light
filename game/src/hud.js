@@ -14,8 +14,10 @@ export function inventorySlotRect(index) {
 }
 export function logbookButtonRect() { return { x: 1096, y: 664, w: 168, h: 50 }; }
 export function hintButtonRect() { return { x: 1096, y: 722, w: 168, h: 50 }; }
-export function dialogTopicRect(index) { return { x: 352, y: 492 + index * 34, w: 880, h: 29 }; }
-export function dialogCloseRect() { return { x: 1172, y: 398, w: 60, h: 32 }; }
+// v4: topics sit as three chips in one row, so the dialog panel stays low
+// and the painted room keeps the frame.
+export function dialogTopicRect(index) { return { x: 384 + index * 290, y: 542, w: 280, h: 34 }; }
+export function dialogCloseRect() { return { x: 1186, y: 438, w: 56, h: 30 }; }
 export function logbookCloseRect() { return { x: 940, y: 120, w: 64, h: 40 }; }
 export function playAgainRect() { return { x: 1064, y: 546, w: 180, h: 40 }; }
 
@@ -209,32 +211,35 @@ function drawSpeakerPortrait(ctx, npcId, x, y, size) {
 }
 
 // The dialog panel sits low and wide so the room — and Mara's station inset —
-// stay visible above it.
+// stay visible above it. v4: a slimmer panel (top at 430, not 390) with the
+// three topics as one row of chips; the desk, radio and storm chart stay in
+// the picture above it.
 export function drawDialogPanel(ctx, state) {
   if (!state.dialog) return;
-  panel(ctx, 330, 390, 920, 202, 'rgba(16,24,40,0.97)');
-  drawSpeakerPortrait(ctx, state.dialog.npcId, 352, 404, 72);
+  panel(ctx, 360, 430, 890, 164, 'rgba(16,24,40,0.97)');
+  drawSpeakerPortrait(ctx, state.dialog.npcId, 378, 442, 58);
   const npcName = state.dialog.npcId === 'mara' ? 'MARA — HARBOR RADIO' : 'TOMAS — FISHER';
-  ctx.fillStyle = '#ffd873'; ctx.font = 'bold 22px Georgia'; ctx.textAlign = 'left';
-  ctx.fillText(npcName, 440, 426);
+  ctx.fillStyle = '#ffd873'; ctx.font = 'bold 21px Georgia'; ctx.textAlign = 'left';
+  ctx.fillText(npcName, 448, 462);
   const close = dialogCloseRect();
   ctx.fillStyle = '#5e2e2e'; ctx.fillRect(close.x, close.y, close.w, close.h);
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Georgia'; ctx.textAlign = 'center';
-  ctx.fillText('ESC', close.x + close.w / 2, close.y + 23);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 17px Georgia'; ctx.textAlign = 'center';
+  ctx.fillText('ESC', close.x + close.w / 2, close.y + 21);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#f2e4c8'; ctx.font = '18px Georgia';
-  let y = 452;
-  state.dialog.lines.forEach((line) => { y += wrapText(ctx, line, 440, y, 790, 21, 2) * 21 + 2; });
-  ctx.fillStyle = '#9fd8ef'; ctx.font = 'bold 16px Georgia';
-  ctx.fillText('ASK ABOUT:', 352, 486);
+  let y = 484;
+  state.dialog.lines.forEach((line) => { y += wrapText(ctx, line, 448, y, 782, 20, 2) * 20 + 1; });
+  ctx.fillStyle = '#9fd8ef'; ctx.font = 'bold 15px Georgia';
+  ctx.fillText('ASK ABOUT:', 386, 534);
   state.dialog.topics.forEach((topic, i) => {
     const r = dialogTopicRect(i);
     const heard = state.topicsHeard.has(state.dialog.npcId + ':' + topic.id);
     ctx.fillStyle = state.dialog.chosen === topic.id ? '#3a4a2e' : '#24365a';
     ctx.fillRect(r.x, r.y, r.w, r.h);
     ctx.strokeStyle = '#c9a24c'; ctx.lineWidth = 2; ctx.strokeRect(r.x, r.y, r.w, r.h);
-    ctx.fillStyle = '#f2e4c8'; ctx.font = 'bold 18px Georgia';
-    ctx.fillText((i + 1) + '. ' + topic.label + (heard ? '  ✓' : ''), r.x + 14, r.y + 21);
+    ctx.fillStyle = '#f2e4c8'; ctx.font = 'bold 17px Georgia'; ctx.textAlign = 'center';
+    ctx.fillText((i + 1) + '. ' + topic.label + (heard ? '  ✓' : ''), r.x + r.w / 2, r.y + 23);
+    ctx.textAlign = 'left';
   });
 }
 
