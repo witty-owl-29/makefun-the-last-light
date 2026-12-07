@@ -2,7 +2,7 @@
 // Left click: walk there and use it. Right click: examine it where you stand.
 // Tab walks the hotspots; Enter acts; 1-7 pick inventory items.
 
-import { getHotspots } from './rooms.js';
+import { roomHotspots } from './rooms.js';
 import {
   inventorySlotRect, logbookButtonRect, hintButtonRect, dialogTopicRect, dialogCloseRect,
   logbookCloseRect, playAgainRect, SCENE_H, MESSAGE_Y,
@@ -11,7 +11,7 @@ import {
 function inside(x, y, r) { return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h; }
 
 export function hotspotAt(state, x, y) {
-  const list = getHotspots(state);
+  const list = roomHotspots(state);
   for (let i = list.length - 1; i >= 0; i--) {
     const hs = list[i];
     if (x >= hs.x && x <= hs.x + hs.w && y >= hs.y && y <= hs.y + hs.h) return hs;
@@ -116,7 +116,7 @@ export function createInput(canvas, dispatch) {
     if (key === 'h') { dispatch.hint(); return; }
     if (key === 'tab') {
       e.preventDefault();
-      const list = getHotspots(state);
+      const list = roomHotspots(state);
       if (list.length === 0) return;
       const idx = list.findIndex((hs) => hs.id === ui.tabId);
       const next = list[(idx + 1) % list.length];
@@ -125,7 +125,7 @@ export function createInput(canvas, dispatch) {
       return;
     }
     if (key === 'enter' && ui.tabId) {
-      const hs = getHotspots(state).find((h) => h.id === ui.tabId);
+      const hs = roomHotspots(state).find((h) => h.id === ui.tabId);
       if (hs) dispatch.interact(hs);
       return;
     }

@@ -72,7 +72,7 @@ export const ROOMS = {
     title: 'Lamp Room',
     walkY: 545,
     hotspots: [
-      hotspot('lampStairsDown', 'Stairs Down', 'Go to', 24, 330, 82, 210, 80, 'Down the tower stairs to the cottage.'),
+      hotspot('lampStairsDown', 'Stairs Down', 'Go to', 24, 330, 82, 210, 80, 'Down the tower stairs, past the notice board, to the cottage fire.'),
       hotspot('toolShelf', 'Tool Shelf', 'Look at', 118, 236, 124, 74, 180, 'Wrenches, a lens cloth, spare wicks. A keeper’s small arsenal.'),
       hotspot('reservoir', 'Reservoir', 'Use', 148, 368, 134, 112, 216, 'The oil reservoir, dry as a bone. It wants a full can of lamp oil.'),
       hotspot('gearHousing', 'Gear Housing', 'Use', 318, 378, 132, 102, 384, 'The drive housing gapes where the cracked gear came out. A spare would turn the lens again.'),

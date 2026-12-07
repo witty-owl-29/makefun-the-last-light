@@ -260,7 +260,7 @@ export function drawLogbookPanel(ctx, state) {
 }
 
 export function finaleStats(state) {
-  const elapsed = state.elapsedOverride != null ? state.elapsedOverride : Math.floor((Date.now() - state.startedAt) / 1000);
+  const elapsed = Math.floor((Date.now() - state.startedAt) / 1000);
   const mm = Math.floor(elapsed / 60); const ss = elapsed % 60;
   return {
     time: mm + ':' + String(ss).padStart(2, '0'),
