@@ -17,7 +17,7 @@ export function hintButtonRect() { return { x: 1096, y: 722, w: 168, h: 50 }; }
 export function dialogTopicRect(index) { return { x: 352, y: 492 + index * 34, w: 880, h: 29 }; }
 export function dialogCloseRect() { return { x: 1172, y: 398, w: 60, h: 32 }; }
 export function logbookCloseRect() { return { x: 940, y: 120, w: 64, h: 40 }; }
-export function playAgainRect() { return { x: 540, y: 560, w: 200, h: 56 }; }
+export function playAgainRect() { return { x: 480, y: 560, w: 200, h: 56 }; }
 
 function panel(ctx, x, y, w, h, fill) {
   ctx.fillStyle = fill; ctx.fillRect(x, y, w, h);
@@ -275,17 +275,17 @@ export function drawFinaleOverlay(ctx, state) {
   if (!state.flags.ended) return;
   // a light veil only: the beam and the turning ship stay visible around the panel
   ctx.fillStyle = 'rgba(10,16,28,0.18)'; ctx.fillRect(0, 0, 1280, 600);
-  panel(ctx, 300, 120, 600, 440, 'rgba(16,24,40,0.94)');
+  panel(ctx, 280, 120, 600, 440, 'rgba(16,24,40,0.94)');
   ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 42px Georgia'; ctx.textAlign = 'center';
-  ctx.fillText('THE LAMP IS LIT', 600, 190);
+  ctx.fillText('THE LAMP IS LIT', 580, 190);
   ctx.fillStyle = '#f2e4c8'; ctx.font = '20px Georgia'; ctx.textAlign = 'left';
-  wrapText(ctx, 'The beam sweeps the storm water and the Petrel turns, slow as a held breath let go. Mara’s voice crackles: "There she is — the beam! You did it."', 340, 230, 520, 25, 3);
+  wrapText(ctx, 'The beam sweeps the storm water and the Petrel turns, slow as a held breath let go. Mara’s voice crackles: "There she is — the beam! You did it."', 320, 230, 520, 25, 3);
   const stats = finaleStats(state);
   ctx.font = 'bold 20px Georgia'; ctx.fillStyle = '#9fd8ef'; ctx.textAlign = 'center';
-  ctx.fillText('Time: ' + stats.time + '    Hints used: ' + stats.hints, 600, 340);
-  ctx.fillText('Hotspots examined: ' + stats.examined + '/' + stats.total + '    Topics heard: ' + stats.topics + '/6', 600, 372);
+  ctx.fillText('Time: ' + stats.time + '    Hints used: ' + stats.hints, 580, 340);
+  ctx.fillText('Hotspots examined: ' + stats.examined + '/' + stats.total + '    Topics heard: ' + stats.topics + '/6', 580, 372);
   ctx.fillStyle = '#e8dcc0'; ctx.font = 'italic 18px Georgia'; ctx.textAlign = 'left';
-  wrapText(ctx, 'Logbook, final entry: "The light holds. So does the keeper."', 340, 412, 520, 23, 2);
+  wrapText(ctx, 'Logbook, final entry: "The light holds. So does the keeper."', 320, 412, 520, 23, 2);
   const r = playAgainRect();
   ctx.fillStyle = '#3a5a2e'; ctx.fillRect(r.x, r.y - 60, r.w, r.h);
   ctx.strokeStyle = '#ffd873'; ctx.lineWidth = 3; ctx.strokeRect(r.x, r.y - 60, r.w, r.h);
@@ -297,8 +297,8 @@ export function drawFinaleOverlay(ctx, state) {
 // A slimmer banner than v1: the painted scene carries the cover, the title crowns it.
 export function drawTitleBanner(ctx) {
   const grad = ctx.createLinearGradient(0, 14, 0, 118);
-  grad.addColorStop(0, 'rgba(8,13,24,0.96)');
-  grad.addColorStop(1, 'rgba(8,13,24,0.82)');
+  grad.addColorStop(0, 'rgba(8,13,24,1)');
+  grad.addColorStop(1, 'rgba(8,13,24,0.99)');
   ctx.fillStyle = grad; ctx.fillRect(0, 14, 1280, 104);
   ctx.strokeStyle = '#c9a24c'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(0, 14); ctx.lineTo(1280, 14); ctx.moveTo(0, 118); ctx.lineTo(1280, 118); ctx.stroke();

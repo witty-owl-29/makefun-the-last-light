@@ -112,8 +112,8 @@ function paintCottage(ctx, state, t) {
     ctx.beginPath(); ctx.arc(806, 286, 13, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(818, 294); ctx.lineTo(832, 318); ctx.stroke();
     lightPool(ctx, 806, 292, 40, 'rgba(255,216,115,A)', 0.16);
+    namePlate(ctx, 'KEY', 806, 232);
   }
-  namePlate(ctx, 'KEY', 806, 232);
   // lantern table
   softShadow(ctx, 934, 524, 70, 8);
   rect(ctx, 884, 432, 104, 12, '#6b4a2f'); rect(ctx, 894, 444, 10, 76, '#54381f'); rect(ctx, 966, 444, 10, 76, '#54381f');
@@ -140,8 +140,11 @@ function paintCottage(ctx, state, t) {
   ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.beginPath(); ctx.ellipse(694, 540, 26, 5, 0, 0, Math.PI * 2); ctx.fill();
   // window: rain, reef, the Petrel drawing closer
   rect(ctx, 1118, 148, 132, 148, '#16263e');
+  ctx.save();
+  ctx.beginPath(); ctx.rect(1118, 148, 132, 148); ctx.clip();
   drawSea(ctx, t, 238);
   drawShip(ctx, 1184, 252, shipScaleFor(state) * 0.62, state.flags.lampLit, t);
+  ctx.restore();
   ctx.strokeStyle = '#6b4a2f'; ctx.lineWidth = 8; ctx.strokeRect(1118, 148, 132, 148);
   ctx.lineWidth = 5;
   ctx.beginPath(); ctx.moveTo(1184, 148); ctx.lineTo(1184, 296); ctx.stroke();

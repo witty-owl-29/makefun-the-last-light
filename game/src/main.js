@@ -71,9 +71,14 @@ function transition(exit) {
   audio.click();
 }
 
+function dialogSay() {
+  const line = state.dialog.lines[0].replace(/^(Mara|Tomas):\s*/, '');
+  say(line, state.dialog.npcId === 'mara' ? 'MARA' : 'TOMAS');
+}
+
 function openNpc(npcId) {
   openDialog(state, npcId);
-  say(state.dialog.lines[0], npcId === 'mara' ? 'MARA' : 'TOMAS');
+  dialogSay();
   audio.bell();
 }
 
@@ -254,7 +259,7 @@ const dispatch = {
   chooseTopic(topicId) {
     if (!state.dialog) return;
     chooseTopic(state, topicId);
-    say(state.dialog.lines[0], state.dialog.npcId === 'mara' ? 'MARA' : 'TOMAS');
+    dialogSay();
     audio.bell();
   },
   playAgain() {

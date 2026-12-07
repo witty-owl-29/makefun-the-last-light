@@ -32,7 +32,7 @@ export function applyShot(state, ui, shot) {
       oilIn: true, gearIn: true, lensIn: true,
     });
     state.mirrors = [1, 3, 1];
-    park(state, 432, 1);
+    park(state, 470, 1);
     state.dialog = null;
     state.speaker = 'MARA';
     state.message = 'Petrel is closing on the reef, Elias — light her up!';
@@ -49,7 +49,7 @@ export function applyShot(state, ui, shot) {
     park(state, 238, 1);
     openDialog(state, 'mara');
     state.speaker = 'MARA';
-    state.message = state.dialog.lines[0];
+    state.message = state.dialog.lines[0].replace(/^Mara:\s*/, '');
     state.topicsHeard = new Set(['mara:ship']);
     state.hotspotsExamined = new Set(['logbook', 'radio', 'fireplace', 'cottageWindow']);
     ui.mouseX = 640; ui.mouseY = 470; ui.mouseSeen = true;
@@ -80,7 +80,7 @@ export function applyShot(state, ui, shot) {
     });
     state.mirrors = [1, 3, 2];
     state.finaleT = 2;
-    park(state, 470, 1);
+    park(state, 180, 1);
     state.speaker = 'MARA';
     state.message = 'There she is — the beam! You did it, Elias.';
     state.hintsUsed = 2;
