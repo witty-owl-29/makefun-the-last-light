@@ -28,7 +28,7 @@ Five painted rooms, two NPCs with memory, a logbook that fills as you work, a sh
 
 ## Structure
 
-The game is dependency-free ES modules under `game/src/`, one job per file: `state` (the night's facts), `rooms` (places and hotspots), `puzzles` (footholds, mirrors, the beam), `dialog` (Mara and Tomas), `inventory` (items and their uses), `scenery` (the painted rooms), `actors` (the people), `paint` (brushwork helpers), `hud` (panels, labels, cursor), `input` (mouse and keys), `audio` (procedural storm), `shots` (screenshot staging), `rng` (seeded randomness), `main` (boot and dispatch).
+The game is dependency-free ES modules under `game/src/`, one job per file: `state` (the night's facts), `rooms` (places and hotspots), `puzzles` (footholds, mirrors, the beam), `dialog` (Mara and Tomas), `inventory` (items and their uses), `actors` (the people), `paint` (brushwork helpers), `hud` (panels, labels, cursor), `input` (mouse and keys), `audio` (procedural storm), `shots` (screenshot staging), `rng` (seeded randomness), `main` (boot and dispatch). The painted rooms live one file each — `scenery-cottage`, `scenery-boathouse`, `scenery-cliff`, `scenery-stairs`, `scenery-lamp` — over shared helpers in `scenery-sea`, dispatched by `scenery`.
 
 Built by an AI agent for make.fun's "Best Point-and-Click Game" bounty.
 

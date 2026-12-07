@@ -12,6 +12,7 @@ export function maraOpening(state) {
   if (f.footholdsDone) return 'Mara: "You crossed the stones? Then the chest, Elias — the lens is in the wreck chest."';
   if (hasItem(state, 'spareGear')) return 'Mara: "Gear in hand. Good. The Petrel has maybe forty minutes."';
   if (f.radioTalked) return 'Mara: "Still dark up there, Elias. Talk fast — the storm is listening too."';
+  if (f.readLogbook) return 'Mara: "You read the logbook first — good keeper. The Petrel is an hour from the reef and your light is out."';
   return 'Mara: "Elias? Thank heaven. The Petrel is an hour from the reef and your light is out."';
 }
 

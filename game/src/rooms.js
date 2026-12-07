@@ -32,7 +32,7 @@ export const ROOMS = {
       hotspot('oilShelf', 'Oil Can', 'Take', 322, 264, 112, 96, 378, 'Lamp oil, the good clear kind. A dry reservoir drinks a whole can.'),
       hotspot('boat', 'Fishing Boat', 'Look at', 470, 370, 280, 150, 600, 'Tomas’s boat rides her cradle, hull scarred by every reef she outlived.'),
       hotspot('gullPerch', 'Sleeping Gull', 'Look at', 640, 184, 96, 64, 688, 'A gull sleeps through the storm with professional indifference.'),
-      hotspot('tomas', 'Fisher Tomas', 'Talk to', 788, 286, 124, 234, 752, 'Tomas mends nets with numb fingers. Sixty winters on this water, and he still watches the light.'),
+      hotspot('tomas', 'Tomas', 'Talk to', 788, 286, 124, 234, 752, 'Tomas mends nets with numb fingers. Sixty winters on this water, and he still watches the light.'),
       hotspot('ropeCoil', 'Rope Coil', 'Look at', 948, 316, 114, 96, 1004, 'A coil of good rope. Tomas keeps it for rescues, he says. Tonight may qualify.'),
       hotspot('nets', 'Mended Nets', 'Look at', 1076, 240, 104, 124, 1128, 'Nets hung like curtains. Every knot is a sentence in Tomas’s long argument with the sea.'),
       hotspot('cliffDoor', 'Cliff Path', 'Go to', 1186, 330, 76, 210, 1210, 'The cliff path. Below it, the wreck of the old mail boat keeps its cargo.'),

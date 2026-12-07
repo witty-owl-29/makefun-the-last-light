@@ -63,8 +63,7 @@ export function createInput(canvas, dispatch) {
     ui.mouseX = p.x; ui.mouseY = p.y; ui.mouseSeen = true;
     ui.clickCount += 1;
     if (state.flags.ended) {
-      const r = playAgainRect();
-      if (inside(p.x, p.y, { x: r.x, y: r.y - 60, w: r.w, h: r.h })) dispatch.playAgain();
+      if (inside(p.x, p.y, playAgainRect())) dispatch.playAgain();
       return;
     }
     if (state.logbookOpen) {

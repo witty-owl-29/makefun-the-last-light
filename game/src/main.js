@@ -302,6 +302,7 @@ function eliasGroundY() {
 
 function eliasScale() {
   if (state.shotMode === 'cover' && state.room === 'lampRoom') return 1.32;
+  if (state.shotMode === 'finale' && state.room === 'lampRoom') return 1.15;
   return 1;
 }
 

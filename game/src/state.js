@@ -79,7 +79,11 @@ export function currentObjective(state) {
   const f = state.flags;
   if (f.ended) return 'The Petrel is safe. The light holds.';
   if (f.lampLit) return 'Watch the beam turn the Petrel away from the reef.';
-  if (lampPartsInstalled(state) === 3) return 'Align the three mirrors, then light the lamp.';
+  if (lampPartsInstalled(state) === 3) {
+    const trueAngles = [1, 3, 2];
+    const aligned = state.mirrors.every((step, i) => ((step % 8) + 8) % 8 === trueAngles[i]);
+    return aligned ? 'The beam runs true — light the lamp!' : 'Align the three mirrors, then light the lamp.';
+  }
   if (!f.lensIn && hasItem(state, 'spareLens') && f.oilIn && f.gearIn) return 'Fit the spare lens, then align the three mirrors.';
   if (!f.lensIn && hasItem(state, 'spareLens')) return 'Fit the spare lens in the lamp room.';
   if (f.lensIn && lampPartsInstalled(state) < 3) {

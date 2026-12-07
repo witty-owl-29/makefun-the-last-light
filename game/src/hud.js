@@ -17,7 +17,7 @@ export function hintButtonRect() { return { x: 1096, y: 722, w: 168, h: 50 }; }
 export function dialogTopicRect(index) { return { x: 352, y: 492 + index * 34, w: 880, h: 29 }; }
 export function dialogCloseRect() { return { x: 1172, y: 398, w: 60, h: 32 }; }
 export function logbookCloseRect() { return { x: 940, y: 120, w: 64, h: 40 }; }
-export function playAgainRect() { return { x: 480, y: 560, w: 200, h: 56 }; }
+export function playAgainRect() { return { x: 1064, y: 546, w: 180, h: 40 }; }
 
 function panel(ctx, x, y, w, h, fill) {
   ctx.fillStyle = fill; ctx.fillRect(x, y, w, h);
@@ -103,11 +103,11 @@ export function drawHotspotMarkers(ctx, state, hotspots, hoverId, tabId, t) {
   hotspots.forEach((hs) => {
     const active = hs.id === hoverId || hs.id === tabId;
     if (!active) {
-      const pulse = 0.1 + Math.sin(t * 2.4 + hs.x * 0.01) * 0.045;
+      const pulse = 0.055 + Math.sin(t * 2.4 + hs.x * 0.01) * 0.025;
       ctx.fillStyle = 'rgba(255,214,110,' + pulse + ')';
       ctx.beginPath(); ctx.roundRect(hs.x + 3, hs.y + 3, hs.w - 6, hs.h - 6, 10); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,214,110,0.28)';
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = 'rgba(255,214,110,0.16)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.roundRect(hs.x + 3, hs.y + 3, hs.w - 6, hs.h - 6, 10); ctx.stroke();
       return;
     }
@@ -273,24 +273,26 @@ export function finaleStats(state) {
 
 export function drawFinaleOverlay(ctx, state) {
   if (!state.flags.ended) return;
-  // a light veil only: the beam and the turning ship stay visible around the panel
-  ctx.fillStyle = 'rgba(10,16,28,0.18)'; ctx.fillRect(0, 0, 1280, 600);
-  panel(ctx, 280, 120, 600, 440, 'rgba(16,24,40,0.94)');
-  ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 42px Georgia'; ctx.textAlign = 'center';
-  ctx.fillText('THE LAMP IS LIT', 580, 190);
-  ctx.fillStyle = '#f2e4c8'; ctx.font = '20px Georgia'; ctx.textAlign = 'left';
-  wrapText(ctx, 'The beam sweeps the storm water and the Petrel turns, slow as a held breath let go. Mara’s voice crackles: "There she is — the beam! You did it."', 320, 230, 520, 25, 3);
+  // The ending stays outside: a banner crowns the scene, a stats strip
+  // grounds it, and the beam, the lens and the turning ship hold the middle.
+  ctx.fillStyle = '#080d18'; ctx.fillRect(0, 0, 1280, 104);
+  ctx.strokeStyle = '#c9a24c'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(0, 104); ctx.lineTo(1280, 104); ctx.stroke();
+  ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 44px Georgia'; ctx.textAlign = 'center';
+  ctx.fillText('THE LAMP IS LIT', 640, 52);
+  ctx.fillStyle = '#f2e4c8'; ctx.font = '19px Georgia';
+  ctx.fillText('The beam sweeps the storm water — and the Petrel turns, slow as a held breath let go.', 640, 84);
   const stats = finaleStats(state);
-  ctx.font = 'bold 20px Georgia'; ctx.fillStyle = '#9fd8ef'; ctx.textAlign = 'center';
-  ctx.fillText('Time: ' + stats.time + '    Hints used: ' + stats.hints, 580, 340);
-  ctx.fillText('Hotspots examined: ' + stats.examined + '/' + stats.total + '    Topics heard: ' + stats.topics + '/6', 580, 372);
-  ctx.fillStyle = '#e8dcc0'; ctx.font = 'italic 18px Georgia'; ctx.textAlign = 'left';
-  wrapText(ctx, 'Logbook, final entry: "The light holds. So does the keeper."', 320, 412, 520, 23, 2);
+  panel(ctx, 16, 536, 1248, 58, 'rgba(13,21,36,0.94)');
+  ctx.fillStyle = '#9fd8ef'; ctx.font = 'bold 19px Georgia'; ctx.textAlign = 'left';
+  const line = 'Time ' + stats.time + '  ·  Hotspots examined ' + stats.examined + '/' + stats.total
+    + '  ·  Topics heard ' + stats.topics + '/6  ·  Lamp parts 3/3  ·  Petrel SAFE  ·  Hints ' + stats.hints;
+  ctx.fillText(line, 36, 573);
   const r = playAgainRect();
-  ctx.fillStyle = '#3a5a2e'; ctx.fillRect(r.x, r.y - 60, r.w, r.h);
-  ctx.strokeStyle = '#ffd873'; ctx.lineWidth = 3; ctx.strokeRect(r.x, r.y - 60, r.w, r.h);
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 22px Georgia'; ctx.textAlign = 'center';
-  ctx.fillText('PLAY AGAIN', r.x + r.w / 2, r.y - 24);
+  ctx.fillStyle = '#3a5a2e'; ctx.fillRect(r.x, r.y, r.w, r.h);
+  ctx.strokeStyle = '#ffd873'; ctx.lineWidth = 3; ctx.strokeRect(r.x, r.y, r.w, r.h);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Georgia'; ctx.textAlign = 'center';
+  ctx.fillText('PLAY AGAIN', r.x + r.w / 2, r.y + 27);
   ctx.textAlign = 'left';
 }
 

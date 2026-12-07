@@ -31,8 +31,8 @@ export function applyShot(state, ui, shot) {
       gotRope: true, ropeTied: true, footholdsDone: true, gotLens: true,
       oilIn: true, gearIn: true, lensIn: true,
     });
-    state.mirrors = [1, 3, 1];
-    park(state, 470, 1);
+    state.mirrors = [1, 3, 2];
+    park(state, 455, 1);
     state.dialog = null;
     state.speaker = 'MARA';
     state.message = 'Petrel is closing on the reef, Elias — light her up!';
@@ -53,23 +53,29 @@ export function applyShot(state, ui, shot) {
     state.topicsHeard = new Set(['mara:ship']);
     state.hotspotsExamined = new Set(['logbook', 'radio', 'fireplace', 'cottageWindow']);
     ui.mouseX = 640; ui.mouseY = 470; ui.mouseSeen = true;
-  } else if (shot.name === 'cliff') {
-    state.room = 'cliff';
-    giveItem(state, 'brassKey'); giveItem(state, 'stormLantern'); giveItem(state, 'spareGear'); giveItem(state, 'oilCan');
+  } else if (shot.name === 'boathouse') {
+    state.room = 'boathouse';
+    giveItem(state, 'brassKey'); giveItem(state, 'stormLantern'); giveItem(state, 'thermos');
+    giveItem(state, 'spareGear'); giveItem(state, 'oilCan');
     Object.assign(state.flags, {
-      readLogbook: true, radioTalked: true, boathouseUnlocked: true, thermosGiven: true,
-      gotRope: true, ropeTied: true,
+      readLogbook: true, radioTalked: true, boathouseUnlocked: true,
     });
-    state.footholdStep = 2;
-    park(state, 608, 1);
-    state.speaker = 'ELIAS';
-    state.message = 'Gull, wave… the song holds. Next: star.';
+    state.selectedItem = 'thermos';
+    // Elias caught mid-stride on his way to Tomas, thermos in hand
+    state.eliasX = 565;
+    state.eliasTargetX = 752;
+    state.eliasFacing = 1;
+    state.walking = true;
+    state.pendingHotspot = null;
+    state.walkPhase = 1.4;
+    state.speaker = 'TOMAS';
+    state.message = 'You remembered the tea, keeper? Warm my hands, and the rescue coil is yours.';
     state.hintsUsed = 1;
-    state.hotspotsExamined = new Set(['stoneGull', 'stoneWave', 'ironRing', 'seaView']);
-    state.topicsHeard = new Set(['mara:ship', 'tomas:rope']);
-    ui.hoverId = 'stoneStar';
-    ui.hoverLabel = 'Step on Star Stone';
-    ui.mouseX = 730; ui.mouseY = 495; ui.mouseSeen = true;
+    state.hotspotsExamined = new Set(['gearShelf', 'oilShelf', 'boat', 'ropeCoil', 'tomas']);
+    state.topicsHeard = new Set(['mara:ship', 'tomas:storm']);
+    ui.hoverId = 'tomas';
+    ui.hoverLabel = 'Use Thermos on Tomas';
+    ui.mouseX = 840; ui.mouseY = 398; ui.mouseSeen = true;
   } else if (shot.name === 'finale') {
     state.room = 'lampRoom';
     giveItem(state, 'brassKey'); giveItem(state, 'stormLantern');
@@ -80,12 +86,12 @@ export function applyShot(state, ui, shot) {
     });
     state.mirrors = [1, 3, 2];
     state.finaleT = 2;
-    park(state, 180, 1);
+    park(state, 495, 1);
     state.speaker = 'MARA';
     state.message = 'There she is — the beam! You did it, Elias.';
     state.hintsUsed = 2;
     state.hotspotsExamined = new Set(['logbook', 'radio', 'reservoir', 'gearHousing', 'lensMount', 'mirror1', 'mirror2', 'mirror3', 'galleryWindow', 'noticeBoard']);
     state.topicsHeard = new Set(['mara:ship', 'mara:lamp', 'mara:storm', 'tomas:rope', 'tomas:storm', 'tomas:boat']);
-    ui.mouseX = 640; ui.mouseY = 470; ui.mouseSeen = true;
+    ui.mouseX = 1154; ui.mouseY = 566; ui.mouseSeen = true;
   }
 }
